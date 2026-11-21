@@ -7,8 +7,13 @@ import ru.cribbage.scoring.HandScorer;
 import ru.cribbage.strategy.PlayerStrategy;
 import java.util.*;
 
-/** Игровой движок двухместного криббеджа. Не содержит консольного ввода-вывода. */
+/**
+ * Игровой движок двухместного криббеджа. Не содержит консольного ввода-вывода.
+ */
 public final class CribbageGame {
+    /**
+ * Количество очков, необходимое для победы.
+ */
     public static final int WINNING_SCORE = 121;
     private final Player[] players;
     private final PlayerStrategy[] strategies;
@@ -22,18 +27,50 @@ public final class CribbageGame {
     private int currentCount;
     private int rounds;
 
+    /**
+ * Создаёт партию двух игроков; seed задаёт воспроизводимую последовательность раздач.
+ * @param firstName имя первого игрока
+ * @param secondName имя второго игрока
+ * @param first стратегия первого игрока
+ * @param second стратегия второго игрока
+ * @param seed зерно генератора случайных чисел
+ */
     public CribbageGame(String firstName, String secondName, PlayerStrategy first, PlayerStrategy second, long seed) {
         players = new Player[]{new Player(firstName), new Player(secondName)};
         strategies = new PlayerStrategy[]{Objects.requireNonNull(first), Objects.requireNonNull(second)};
         random = new Random(seed);
     }
+    /**
+ * Возвращает текущую фазу партии.
+ * @return текущая фаза
+ */
     public GamePhase phase() { return phase; }
+    /**
+ * Возвращает игрока по индексу: 0 или 1.
+ * @param index индекс игрока
+ * @return соответствующий игрок
+ */
     public Player player(int index) { return players[index]; }
+    /**
+ * Возвращает количество завершённых раздач.
+ * @return число раздач
+ */
     public int roundsPlayed() { return rounds; }
+    /**
+ * Возвращает неизменяемую копию журнала событий всей партии.
+ * @return копия журнала
+ */
     public List<GameEvent> journal() { return List.copyOf(journal); }
+    /**
+ * Возвращает вскрытую карту текущей или последней раздачи; до вскрытия возвращает null.
+ * @return стартовая карта или null
+ */
     public Card starter() { return starter; }
 
-    /** Выполняет одну полную раздачу: сдача, сброс, розыгрыш и подсчёт. */
+    /**
+ * Выполняет одну полную раздачу: сдача, сброс, розыгрыш и подсчёт.
+ * @return события, возникшие в этой раздаче
+ */
     public List<GameEvent> playRound() {
         if (phase == GamePhase.FINISHED) throw new InvalidMoveException("Партия уже завершена");
         int eventStart = journal.size();

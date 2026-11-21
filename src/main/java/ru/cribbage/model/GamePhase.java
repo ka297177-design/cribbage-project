@@ -1,3 +1,22 @@
 package ru.cribbage.model;
-/** Фазы партии. */
-public enum GamePhase { NOT_STARTED, DISCARD, PEGGING, COUNTING, FINISHED }
+
+/**
+ * Фазы жизненного цикла партии криббеджа.
+ */
+public enum GamePhase {
+    /**
+ * Партия ещё не началась.
+ */ NOT_STARTED,
+    /**
+ * Игроки выбирают по две карты для ящика.
+ */ DISCARD,
+    /**
+ * Игроки по очереди выкладывают карты до 31.
+ */ PEGGING,
+    /**
+ * Подсчитываются руки игроков и ящик дилера.
+ */ COUNTING,
+    /**
+ * Один из игроков достиг 121 очка.
+ */ FINISHED
+}

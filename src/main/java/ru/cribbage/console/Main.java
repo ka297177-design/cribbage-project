@@ -4,9 +4,15 @@ import ru.cribbage.engine.CribbageGame;
 import ru.cribbage.event.GameEvent;
 import ru.cribbage.strategy.GreedyBot;
 
-/** Точка входа: запускает воспроизводимую партию двух автоматических игроков. */
+/**
+ * Точка входа: запускает воспроизводимую партию двух автоматических игроков.
+ */
 public final class Main {
     private Main() {}
+    /**
+ * Запускает полную партию двух ботов; необязательный аргумент командной строки задаёт seed.
+ * @param args аргументы командной строки
+ */
     public static void main(String[] args) {
         long seed = args.length > 0 ? Long.parseLong(args[0]) : 20261121L;
         CribbageGame game = new CribbageGame("Игрок 1", "Игрок 2", new GreedyBot(), new GreedyBot(), seed);

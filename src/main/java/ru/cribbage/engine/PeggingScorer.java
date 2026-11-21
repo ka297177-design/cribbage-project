@@ -3,9 +3,16 @@ package ru.cribbage.engine;
 import ru.cribbage.model.*;
 import java.util.*;
 
-/** Подсчёт очков непосредственно во время выкладывания карт. */
+/**
+ * Подсчёт очков непосредственно во время выкладывания карт.
+ */
 public final class PeggingScorer {
     private PeggingScorer() {}
+    /**
+ * Начисляет очки за 15, 31, одинаковые достоинства и последовательность в конце розыгрыша.
+ * @param sequence карты текущего счёта
+ * @return количество очков за последнюю карту
+ */
     public static int score(List<Card> sequence) {
         if (sequence.isEmpty()) return 0;
         int total = sequence.stream().mapToInt(Card::value).sum();

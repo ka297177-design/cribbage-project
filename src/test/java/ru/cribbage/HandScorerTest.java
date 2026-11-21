@@ -23,6 +23,8 @@ class HandScorerTest {
     @Test void duplicateRankDoublesRun() { assertEquals(6, HandScorer.runs(List.of(c(Rank.THREE,Suit.CLUBS),c(Rank.THREE,Suit.HEARTS),c(Rank.FOUR,Suit.SPADES),c(Rank.FIVE,Suit.DIAMONDS)))); }
     @Test void twoDuplicatedRanksMultiplyRunCombinations() { assertEquals(12, HandScorer.runs(List.of(c(Rank.THREE,Suit.CLUBS),c(Rank.THREE,Suit.HEARTS),c(Rank.FOUR,Suit.SPADES),c(Rank.FIVE,Suit.DIAMONDS),c(Rank.FIVE,Suit.CLUBS)))); }
     @Test void noRun() { assertEquals(0, HandScorer.runs(List.of(c(Rank.TWO,Suit.CLUBS),c(Rank.FOUR,Suit.HEARTS),c(Rank.SIX,Suit.SPADES)))); }
+    @Test void faceCardRunTenJackQueen() { assertEquals(3, HandScorer.runs(List.of(c(Rank.TEN,Suit.CLUBS),c(Rank.JACK,Suit.HEARTS),c(Rank.QUEEN,Suit.SPADES)))); }
+    @Test void faceCardRunJackQueenKing() { assertEquals(3, HandScorer.runs(List.of(c(Rank.JACK,Suit.CLUBS),c(Rank.QUEEN,Suit.HEARTS),c(Rank.KING,Suit.SPADES)))); }
     private int nonFlushPoints(List<Card> hand) {
         List<Card> all = new java.util.ArrayList<>(hand); all.add(starter);
         return HandScorer.fifteens(all) + HandScorer.pairs(all) + HandScorer.runs(all);
@@ -46,5 +48,7 @@ class HandScorerTest {
     @Test void peggingThreeOfAKindAwardsSix() { assertEquals(6, ru.cribbage.engine.PeggingScorer.score(List.of(c(Rank.SEVEN,Suit.CLUBS),c(Rank.SEVEN,Suit.HEARTS),c(Rank.SEVEN,Suit.SPADES)))); }
     @Test void peggingFourOfAKindAwardsTwelve() { assertEquals(12, ru.cribbage.engine.PeggingScorer.score(List.of(c(Rank.SEVEN,Suit.CLUBS),c(Rank.SEVEN,Suit.HEARTS),c(Rank.SEVEN,Suit.SPADES),c(Rank.SEVEN,Suit.DIAMONDS)))); }
     @Test void peggingRunOfThreeAwardsThree() { assertEquals(3, ru.cribbage.engine.PeggingScorer.score(List.of(c(Rank.THREE,Suit.CLUBS),c(Rank.FIVE,Suit.HEARTS),c(Rank.FOUR,Suit.SPADES)))); }
+    @Test void peggingFaceCardRunTenJackQueenAwardsThree() { assertEquals(3, ru.cribbage.engine.PeggingScorer.score(List.of(c(Rank.TEN,Suit.CLUBS),c(Rank.QUEEN,Suit.HEARTS),c(Rank.JACK,Suit.SPADES)))); }
+    @Test void peggingThirtyOneAwardsTwo() { assertEquals(2, ru.cribbage.engine.PeggingScorer.score(List.of(c(Rank.TEN,Suit.CLUBS),c(Rank.QUEEN,Suit.HEARTS),c(Rank.KING,Suit.SPADES),c(Rank.ACE,Suit.DIAMONDS)))); }
     @Test void cardValuesAreCappedAtTen() { assertEquals(10, c(Rank.KING,Suit.CLUBS).value()); }
 }
